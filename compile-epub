@@ -1,0 +1,13 @@
+#! /usr/bin/env bash
+
+TITLE=$1
+OUTPUT=$2
+shift 2
+INPUT=("$@")
+
+pandoc \
+    -s -V geometry:a5paper \
+    --metadata title="$TITLE" \
+    -f markdown \
+    "${INPUT[@]}" \
+    -o "$OUTPUT"
